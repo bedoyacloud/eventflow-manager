@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block contenido_dinamico %}
+<h1>Lista de los eventos</h1>
+<ul>
+    {% for event in events %}
+        <li>{{ event.title }} - {{ event.start_date }} - {{ event.price }}€</li>
+    {% endfor %}
+</ul>
+{% endblock %}
