@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block contenido_dinamico %}
+<h1>{{ event.title }}</h1>
+
+<p>{{ event.description }}</p>
+
+<p><strong>Starts:</strong> {{ event.start_date }}</p>
+<p><strong>Ends:</strong> {{ event.end_date }}</p>
+<p><strong>Price:</strong> {{ event.price }}€</p>
+<p><strong>Capacity:</strong> {{ event.capacity }}</p>
+<p><strong>Site:</strong> {{ event.site.name }}</p>
+<p><strong>Organizer:</strong> {{ event.organizer.username }}</p>
+
+<h3>Shows</h3>
+<ul>
+    {% for show in event.shows.all %}
+        <li>{{ show.title }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}
