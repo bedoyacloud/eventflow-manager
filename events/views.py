@@ -1,7 +1,9 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth import login
 from django.contrib.auth.forms import UserCreationForm
-from .models import Event
+from django.contrib.auth.decorators import login_required
+from .forms import TicketForm
+from .models import Event, Ticket
 
 def event_list(request):
     events = Event.objects.all()
@@ -21,3 +23,28 @@ def register(request):
     else:
         form = UserCreationForm()
     return render(request, "registration/register.html", {"form": form})
+
+@login_required
+def book_ticket(request, event_id):
+    event = get_object_or_404(Event, id=event_id)
+    tickets_sold = sum(t.quantity for t in event.ticket_set.filter(active=True))
+    available = event.capacity - tickets_sold
+
+    if request.method == "POST":
+        form = TicketForm(request.POST)
+        if form.is_valid():
+            quantity = form.cleaned_data["quantity"]
+            if quantity <= available:
+                Ticket.objects.create(
+                    event=event,
+                    user=request.user,
+                    quantity=quantity,
+                    total_price=quantity * event.price,
+                    active=True,
+                    pay=False,
+                )
+                return redirect("event_detail", event_id=event.id)
+    else:
+        form = TicketForm()
+
+    return render(request, "events/book.html", {"form": form, "event": event, "available": available})

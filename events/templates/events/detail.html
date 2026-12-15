@@ -17,4 +17,11 @@
         <li>{{ show.title }}</li>
     {% endfor %}
 </ul>
+
+{% if user.is_authenticated %}
+    <p><a href="/events/{{ event.id }}/buy/">Book this event</a></p>
+{% else %}
+    <p><a href="{% url 'login' %}">Log in to book</a></p>
+{% endif %}
+
 {% endblock %}
