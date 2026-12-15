@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block contenido_dinamico %}
+<h2>My Bookings</h2>
+<ul>
+    {% for booking in bookings %}
+        <li>
+            {{ booking.event.title }} - Quantity: {{ booking.quantity }} - Total: {{ booking.total_price }}€
+            {% if booking.active %}
+                (Active)
+                <a href="/tickets/{{ booking.id }}/cancel/">Cancel</a>
+            {% else %}
+                (Cancelled)
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}

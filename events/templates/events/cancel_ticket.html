@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block contenido_dinamico %}
+<form method="POST">
+    {% csrf_token %}
+    <p>Are you sure you want to cancel your booking for "{{ ticket.event.title }}" ({{ ticket.quantity }} tickets)?</p>
+    <a href="{% url 'my_bookings' %}">Cancel</a>
+    <button type="submit">Yes, cancel booking</button>
+</form>
+{% endblock %}

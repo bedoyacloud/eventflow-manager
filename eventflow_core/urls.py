@@ -27,4 +27,6 @@ urlpatterns = [
     path('login/', auth_views.LoginView.as_view(template_name='registration/login.html'), name='login'),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
     path('events/<str:event_id>/buy/', views.book_ticket, name='book_ticket'),
+    path('my-bookings/', views.my_bookings, name='my_bookings'),
+    path('tickets/<str:ticket_id>/cancel/', views.cancel_ticket, name='cancel_ticket'),
 ]   
