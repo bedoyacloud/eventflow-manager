@@ -1,25 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title>EventFlow Manager</title>
-    <link rel="stylesheet" href="/static/css/main.css">
-</head>
-<body>
+    <link rel="stylesheet" href="/static/css/main.css" />
+  </head>
+  <body>
     <header>
-        <h1><a href="/"><span>🎫</span> EventFlow Manager</a></h1>
-        <nav>
-            <ul>
-                <li><a href="/admin/">Admin</a></li>
-                <li><a href="/">Events</a></li>
-            </ul>
-        </nav>
+      <h1>
+        <a href="/"><span>🎫</span> EventFlow Manager</a>
+      </h1>
+      <nav>
+        <ul>
+          <li><a href="/admin/">Admin</a></li>
+          <li><a href="/">Events</a></li>
+          {% if user.is_authenticated %}
+          <li>
+            <form action="{% url 'logout' %}" method="post">
+              {% csrf_token %}
+              <button type="submit">Log Out</button>
+            </form>
+          </li>
+          {% else %}
+          <li><a href="{% url 'login' %}">Log In</a></li>
+          <li><a href="{% url 'register' %}">Register</a></li>
+          {% endif %}
+        </ul>
+        {% if user.is_authenticated %} Hello, {{ user.username }}! {% endif %}
+      </nav>
     </header>
-    <main>
-        {% block contenido_dinamico %}{% endblock %}
-    </main>
+    <main>{% block contenido_dinamico %}{% endblock %}</main>
     <footer>
-        <p>&copy; 2026 EventFlow Manager</p>
+      <p>&copy; 2026 EventFlow Manager</p>
     </footer>
-</body>
+  </body>
 </html>

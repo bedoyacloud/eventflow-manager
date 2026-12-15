@@ -124,11 +124,12 @@ STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
-# Email
-# https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
+# Email backend (prints emails to the console instead of sending them, useful for development)
+# https://docs.djangoproject.com/en/6.1/topics/email/#console-backend
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+# Authentication settings
+# https://docs.djangoproject.com/en/6.1/topics/auth/default/#all-authentication-views
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'event_list'
+LOGOUT_REDIRECT_URL = 'login'

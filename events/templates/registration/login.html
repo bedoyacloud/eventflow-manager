@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block contenido_dinamico %}
+<h2>Log In</h2>
+<form method="post">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+        <div style="color: red;">
+            <p>Incorrect username or password. Please try again.</p>
+        </div>
+    {% endif %}
+
+    <div>
+        <label for="id_username">Username:</label>
+        {{ form.username }}
+        {% if form.username.errors %}
+            <span style="color: red;">{{ form.username.errors|striptags }}</span>
+        {% endif %}
+    </div>
+
+    <div>
+        <label for="id_password">Password:</label>
+        {{ form.password }}
+        {% if form.password.errors %}
+            <span style="color: red;">{{ form.password.errors|striptags }}</span>
+        {% endif %}
+    </div>
+
+    <button type="submit">Log In</button>
+</form>
+<p><a href="{% url 'register' %}">Don't have an account? Register here</a></p>
+{% endblock %}
