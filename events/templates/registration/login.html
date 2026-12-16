@@ -3,10 +3,11 @@
 <h2>Log In</h2>
 <form method="post">
     {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
 
     {% if form.non_field_errors %}
         <div style="color: red;">
-            <p>Incorrect username or password. Please try again.</p>
+            {{ form.non_field_errors }}
         </div>
     {% endif %}
 
@@ -28,5 +29,5 @@
 
     <button type="submit">Log In</button>
 </form>
-<p><a href="{% url 'register' %}">Don't have an account? Register here</a></p>
+<p><a href="{% url 'register' %}?next={{ next|urlencode }}">Don't have an account? Register here</a></p>
 {% endblock %}
